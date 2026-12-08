@@ -1,3 +1,8 @@
+:root {
+  --mono: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+}
+
 html {
   box-sizing: border-box;
   height: 100%;
@@ -73,8 +78,7 @@ a:focus {
 }
 
 .tagline {
-  font: 300 2rem/2.5rem SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font: 300 2rem/2.5rem var(--mono);
   margin-bottom: 1em;
   color: #999;
   text-transform: uppercase;
@@ -94,14 +98,12 @@ a:focus {
   padding: 1em 0;
   text-align: center;
   width: 100%;
-  font: 300 1rem/1.25rem SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font: 300 1rem/1.25rem var(--mono);
 }
 
 #reload {
   display: inline-block;
-  font: 300 1.5rem/1.5rem SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font: 300 1.5rem/1.5rem var(--mono);
   border: 0;
   background: transparent;
   text-decoration: none;
@@ -146,8 +148,7 @@ ul.footer-list select {
 
 @media (min-width: 800px) {
   .tagline {
-    font: 300 3rem/2.8rem SFMono-Regular, Menlo, Monaco, Consolas,
-      'Liberation Mono', 'Courier New', monospace;
+    font: 300 3rem/2.8rem var(--mono);
   }
   #text {
     font: 900 9rem/8.5rem -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
@@ -165,33 +166,6 @@ ul.footer-list select {
   ul.footer-list select {
     max-width: 70px;
   }
-}
-
-.its-friday {
-  background-color: #ff4136;
-}
-
-.its-friday .tagline {
-  color: #fff;
-}
-
-.its-friday #text {
-  color: #fff;
-}
-
-.its-friday .footer-list li {
-  color: #ff9089;
-}
-
-.its-friday #reload,
-.its-friday .footer-list a {
-  color: #b30a00;
-}
-
-.its-friday .space-btn,
-.its-friday span {
-  border-color: #b30a00;
-  color: #b30a00;
 }
 
 .reason {
@@ -222,37 +196,6 @@ ul.footer-list a {
 /* Light Theme (Default) */
 [data-theme='Light'] body {
   background-color: #fff;
-  color: #000;
-}
-
-[data-theme='Light'] #text {
-  color: #111;
-}
-
-[data-theme='Light'] .tagline {
-  color: #999;
-}
-
-[data-theme='Light'] #reload {
-  color: #a3a3a3;
-}
-
-[data-theme='Light'] .space-btn {
-  border-color: #a3a3a3;
-  color: #000;
-}
-
-[data-theme='Light'] ul.footer-list li {
-  color: #222;
-}
-
-[data-theme='Light'] ul.footer-list a {
-  color: #777;
-}
-
-[data-theme='Light'] a:hover,
-[data-theme='Light'] a:active,
-[data-theme='Light'] a:focus {
   color: #000;
 }
 
