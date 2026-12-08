@@ -1,8 +1,7 @@
-
 async function callApi(
   tz?: string,
   lang?: string,
-  date?: string
+  date?: string,
 ): Promise<{ status: number; body: any; headers: Headers }> {
   const url = new URL('http://localhost/api')
   if (tz) url.searchParams.set('tz', tz)

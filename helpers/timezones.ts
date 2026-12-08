@@ -590,7 +590,7 @@ const names = [
   'Universal',
   'W-SU',
   'WET',
-  'Zulu'
+  'Zulu',
 ]
 
 export default names

@@ -3,14 +3,14 @@ import {
   dayHelper,
   getBaseUrl,
   shouldIDeployColorTheme,
-  shouldIDeployFavIcon
+  shouldIDeployFavIcon,
 } from '../../../helpers/constants'
 import Time from '../../../helpers/time'
 import { translate } from '../../../helpers/i18n-server'
 
 // Edge runtime configuration
 export const config = {
-  runtime: 'edge'
+  runtime: 'edge',
 }
 
 type SlackResponse = {
@@ -59,15 +59,15 @@ export default async (req: Request): Promise<Response> => {
         color: shouldIDeployColorTheme(time),
         thumb_url,
         footer_icon: shouldIDeployFavIcon(time),
-        footer: footerText + (time ? ` | ${timezone}` : '')
-      }
-    ]
+        footer: footerText + (time ? ` | ${timezone}` : ''),
+      },
+    ],
   }
 
   return new Response(JSON.stringify(response), {
     status: 200,
     headers: {
-      'Content-Type': 'application/json'
-    }
+      'Content-Type': 'application/json',
+    },
   })
 }

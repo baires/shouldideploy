@@ -21,7 +21,10 @@ const isValidCustomDate = (date?: string): date is string => {
   }
 
   const parsedDate = new Date(`${date}T00:00:00Z`)
-  return !Number.isNaN(parsedDate.getTime()) && parsedDate.toISOString().startsWith(date)
+  return (
+    !Number.isNaN(parsedDate.getTime()) &&
+    parsedDate.toISOString().startsWith(date)
+  )
 }
 
 const Page: React.FC<IPage> = ({ tz, now: initialNow, reasonSeed }) => {
@@ -125,9 +128,9 @@ export const getStaticProps = async () => {
     props: {
       reasonSeed: Math.random(),
       tz: timezone,
-      now: time ? time.toObject() : null
+      now: time ? time.toObject() : null,
     },
-    revalidate: 3600
+    revalidate: 3600,
   }
 }
 

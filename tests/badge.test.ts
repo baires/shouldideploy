@@ -1,9 +1,14 @@
-import { truncate, buildSegments, renderSvg, MAX_REASON_CHARS } from '../pages/api/badge'
+import {
+  truncate,
+  buildSegments,
+  renderSvg,
+  MAX_REASON_CHARS,
+} from '../pages/api/badge'
 
 async function callBadge(
   tz?: string,
   lang?: string,
-  style?: string
+  style?: string,
 ): Promise<{ status: number; body: string; contentType: string | null }> {
   const url = new URL('http://localhost/api/badge')
   if (tz) url.searchParams.set('tz', tz)
@@ -13,7 +18,11 @@ async function callBadge(
   const { default: handler } = await import('../pages/api/badge')
   const res = await handler(new Request(url.toString()))
   const body = await res.text()
-  return { status: res.status, body, contentType: res.headers.get('Content-Type') }
+  return {
+    status: res.status,
+    body,
+    contentType: res.headers.get('Content-Type'),
+  }
 }
 
 describe('/api/badge', () => {

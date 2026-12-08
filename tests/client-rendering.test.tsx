@@ -32,9 +32,13 @@ afterEach(async () => {
 })
 
 async function renderTranslation() {
-  await act(async () => root.render(
-    <LanguageProvider><TranslationProbe /></LanguageProvider>
-  ))
+  await act(async () =>
+    root.render(
+      <LanguageProvider>
+        <TranslationProbe />
+      </LanguageProvider>,
+    ),
+  )
 }
 
 test('detects the browser language and uses regional fallback', async () => {
@@ -61,11 +65,17 @@ test('switches language and saves the loaded choice', async () => {
 test('a slow earlier translation cannot replace the latest selection', async () => {
   await renderTranslation()
   let finish!: (value: typeof locales.englishLocale) => void
-  const pending = new Promise<typeof locales.englishLocale>(resolve => { finish = resolve })
+  const pending = new Promise<typeof locales.englishLocale>((resolve) => {
+    finish = resolve
+  })
   jest.spyOn(locales, 'loadLocale').mockReturnValueOnce(pending)
-  await act(async () => { translation.setLanguage('cs') })
+  await act(async () => {
+    translation.setLanguage('cs')
+  })
   await act(async () => translation.setLanguage('pt'))
-  await act(async () => { finish({ language: 'cs', messages: cs }) })
+  await act(async () => {
+    finish({ language: 'cs', messages: cs })
+  })
   expect(container.textContent).toBe('Devo fazer deploy hoje?')
   expect(localStorage.getItem('language')).toBe('pt')
 })
@@ -81,20 +91,36 @@ test('a failed translation download keeps the current content and preference', a
 })
 
 test('click and Space refresh the message; other keys do not', async () => {
-  await act(async () => root.render(
-    <LanguageProvider><Widget now={new Time('UTC', '2026-11-02')} reasonSeed={0} /></LanguageProvider>
-  ))
+  await act(async () =>
+    root.render(
+      <LanguageProvider>
+        <Widget now={new Time('UTC', '2026-11-02')} reasonSeed={0} />
+      </LanguageProvider>,
+    ),
+  )
   const reason = () => container.querySelector('#text')?.textContent
   expect(reason()).toBe(en.reasons.to_deploy[0])
   jest.spyOn(Math, 'random').mockReturnValue(0.5)
-  await act(async () => { container.querySelector('#reload')!.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-  expect(reason()).toBe(en.reasons.to_deploy[Math.floor(0.5 * en.reasons.to_deploy.length)])
+  await act(async () => {
+    container
+      .querySelector('#reload')!
+      .dispatchEvent(new MouseEvent('click', { bubbles: true }))
+  })
+  expect(reason()).toBe(
+    en.reasons.to_deploy[Math.floor(0.5 * en.reasons.to_deploy.length)],
+  )
   const before = reason()
-  await act(async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })) })
+  await act(async () => {
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
+  })
   expect(reason()).toBe(before)
   jest.spyOn(Math, 'random').mockReturnValue(0.9)
   const space = new KeyboardEvent('keydown', { key: ' ', cancelable: true })
-  await act(async () => { document.dispatchEvent(space) })
+  await act(async () => {
+    document.dispatchEvent(space)
+  })
   expect(space.defaultPrevented).toBe(true)
-  expect(reason()).toBe(en.reasons.to_deploy[Math.floor(0.9 * en.reasons.to_deploy.length)])
+  expect(reason()).toBe(
+    en.reasons.to_deploy[Math.floor(0.9 * en.reasons.to_deploy.length)],
+  )
 })

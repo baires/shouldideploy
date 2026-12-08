@@ -36,7 +36,11 @@ beforeEach(() => {
   })
   localStorage.clear()
   window.history.replaceState(null, '', '/')
-  router = { query: {}, isReady: false, push: jest.fn() } as unknown as NextRouter
+  router = {
+    query: {},
+    isReady: false,
+    push: jest.fn(),
+  } as unknown as NextRouter
   jest.mocked(useRouter).mockImplementation(() => router)
   container = document.createElement('div')
   document.body.appendChild(container)
@@ -51,11 +55,17 @@ afterEach(async () => {
 })
 
 async function renderPage() {
-  await act(async () => root.render(
-    <LanguageProvider>
-      <Page tz="UTC" now={{ timezone: 'UTC', customDate: '' }} reasonSeed={0} />
-    </LanguageProvider>
-  ))
+  await act(async () =>
+    root.render(
+      <LanguageProvider>
+        <Page
+          tz="UTC"
+          now={{ timezone: 'UTC', customDate: '' }}
+          reasonSeed={0}
+        />
+      </LanguageProvider>,
+    ),
+  )
 }
 
 const timezone = () => container.querySelector('select')!.value
@@ -112,7 +122,11 @@ test('follows timezone changes and removal during navigation', async () => {
 
 test('preserves a custom date when changing the timezone', async () => {
   window.history.replaceState(null, '', '/?tz=UTC&date=2026-12-25')
-  router = { ...router, query: { tz: 'UTC', date: '2026-12-25' }, isReady: true }
+  router = {
+    ...router,
+    query: { tz: 'UTC', date: '2026-12-25' },
+    isReady: true,
+  }
   await renderPage()
   expect(message()).toBe(en.reasons.christmas[0])
 

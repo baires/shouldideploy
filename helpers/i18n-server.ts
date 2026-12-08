@@ -21,7 +21,7 @@ const locales: Record<string, LocaleData> = {
   sl,
   el,
   bg,
-  'zh-HK':zhHK
+  'zh-HK': zhHK,
 }
 
 /**
@@ -87,7 +87,7 @@ export function translate(key: string, lang?: string): any {
  */
 export function getTranslatedReasons(
   reasonType: string,
-  lang?: string
+  lang?: string,
 ): string[] {
   return translate(`reasons.${reasonType}`, lang)
 }

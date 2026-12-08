@@ -8,9 +8,20 @@ const CHAR_WIDTH = 6.5
 const PADDING = 20
 export const MAX_REASON_CHARS = 37
 
-type BadgeStyle = 'flat' | 'flat-square' | 'plastic' | 'for-the-badge' | 'social'
+type BadgeStyle =
+  | 'flat'
+  | 'flat-square'
+  | 'plastic'
+  | 'for-the-badge'
+  | 'social'
 
-const VALID_STYLES: BadgeStyle[] = ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social']
+const VALID_STYLES: BadgeStyle[] = [
+  'flat',
+  'flat-square',
+  'plastic',
+  'for-the-badge',
+  'social',
+]
 
 export type BadgeSegment = {
   label: string
@@ -32,14 +43,24 @@ export function truncate(text: string, max = MAX_REASON_CHARS): string {
   return text.length > max ? text.slice(0, max) + '…' : text
 }
 
-export function buildSegments(verdict: string, reason: string, canDeploy: boolean, style: BadgeStyle = 'flat'): BadgeSegment[] {
+export function buildSegments(
+  verdict: string,
+  reason: string,
+  canDeploy: boolean,
+  style: BadgeStyle = 'flat',
+): BadgeSegment[] {
   const isFtB = style === 'for-the-badge'
   const rightText = `${isFtB ? verdict.toUpperCase() : verdict} · ${truncate(reason)}`
   const rightWidth = Math.round(rightText.length * CHAR_WIDTH + PADDING)
   const leftText = isFtB ? 'SHOULDIDELOY' : 'shouldideploy'
   return [
     { label: leftText, color: '#555', x: 0, width: LEFT_WIDTH },
-    { label: rightText, color: canDeploy ? '#4c1' : '#ff4136', x: LEFT_WIDTH, width: rightWidth }
+    {
+      label: rightText,
+      color: canDeploy ? '#4c1' : '#ff4136',
+      x: LEFT_WIDTH,
+      width: rightWidth,
+    },
   ]
 }
 
@@ -51,13 +72,13 @@ function renderTexts(
     shadowColor?: string
     textColor: string
     bold?: boolean
-  }
+  },
 ): string {
   const { y, shadowY, shadowColor = '#010101', textColor, bold } = opts
   const boldAttr = bold ? ' font-weight="bold"' : ''
 
   return segments
-    .map(s => {
+    .map((s) => {
       const cx = s.x + s.width / 2
       const label = xmlEscape(s.label)
       const shadow =
@@ -73,7 +94,10 @@ function renderTexts(
 function renderFlat(segments: BadgeSegment[]): string {
   const totalWidth = segments.reduce((sum, s) => sum + s.width, 0)
   const rects = segments
-    .map(s => `<rect x="${Math.round(s.x)}" width="${Math.round(s.width)}" height="20" fill="${xmlEscape(s.color)}"/>`)
+    .map(
+      (s) =>
+        `<rect x="${Math.round(s.x)}" width="${Math.round(s.width)}" height="20" fill="${xmlEscape(s.color)}"/>`,
+    )
     .join('\n    ')
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(totalWidth)}" height="20">
@@ -98,7 +122,10 @@ ${renderTexts(segments, { y: 14, shadowY: 15, textColor: '#fff' })}
 function renderFlatSquare(segments: BadgeSegment[]): string {
   const totalWidth = segments.reduce((sum, s) => sum + s.width, 0)
   const rects = segments
-    .map(s => `<rect x="${Math.round(s.x)}" width="${Math.round(s.width)}" height="20" fill="${xmlEscape(s.color)}"/>`)
+    .map(
+      (s) =>
+        `<rect x="${Math.round(s.x)}" width="${Math.round(s.width)}" height="20" fill="${xmlEscape(s.color)}"/>`,
+    )
     .join('\n  ')
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(totalWidth)}" height="20">
@@ -112,7 +139,10 @@ ${renderTexts(segments, { y: 14, textColor: '#fff' })}
 function renderPlastic(segments: BadgeSegment[]): string {
   const totalWidth = segments.reduce((sum, s) => sum + s.width, 0)
   const rects = segments
-    .map(s => `<rect x="${Math.round(s.x)}" width="${Math.round(s.width)}" height="18" fill="${xmlEscape(s.color)}"/>`)
+    .map(
+      (s) =>
+        `<rect x="${Math.round(s.x)}" width="${Math.round(s.width)}" height="18" fill="${xmlEscape(s.color)}"/>`,
+    )
     .join('\n    ')
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(totalWidth)}" height="18">
@@ -139,7 +169,10 @@ ${renderTexts(segments, { y: 12, shadowY: 13, textColor: '#fff' })}
 function renderForTheBadge(segments: BadgeSegment[]): string {
   const totalWidth = segments.reduce((sum, s) => sum + s.width, 0)
   const rects = segments
-    .map(s => `<rect x="${Math.round(s.x)}" width="${Math.round(s.width)}" height="28" fill="${xmlEscape(s.color)}"/>`)
+    .map(
+      (s) =>
+        `<rect x="${Math.round(s.x)}" width="${Math.round(s.width)}" height="28" fill="${xmlEscape(s.color)}"/>`,
+    )
     .join('\n  ')
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(totalWidth)}" height="28">
@@ -182,7 +215,10 @@ function renderSocial(segments: BadgeSegment[]): string {
 </svg>`
 }
 
-export function renderSvg(segments: BadgeSegment[], style: BadgeStyle = 'flat'): string {
+export function renderSvg(
+  segments: BadgeSegment[],
+  style: BadgeStyle = 'flat',
+): string {
   switch (style) {
     case 'flat':
       return renderFlat(segments)
@@ -203,7 +239,7 @@ export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'GET') {
     return new Response('Method Not Allowed', {
       status: 405,
-      headers: { Allow: 'GET', 'Cache-Control': 'no-store' }
+      headers: { Allow: 'GET', 'Cache-Control': 'no-store' },
     })
   }
 
@@ -217,8 +253,8 @@ export default async function handler(req: Request): Promise<Response> {
         headers: {
           'Content-Type': 'text/plain; charset=utf-8',
           'Cache-Control': 'no-store',
-          'Access-Control-Allow-Origin': '*'
-        }
+          'Access-Control-Allow-Origin': '*',
+        },
       })
     }
 
@@ -237,13 +273,17 @@ export default async function handler(req: Request): Promise<Response> {
         'Content-Type': 'image/svg+xml',
         'Cache-Control': CACHE,
         'Access-Control-Allow-Origin': '*',
-        'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'"
-      }
+        'Content-Security-Policy':
+          "default-src 'none'; style-src 'unsafe-inline'",
+      },
     })
   } catch {
     return new Response('Internal Server Error', {
       status: 500,
-      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+      },
     })
   }
 }

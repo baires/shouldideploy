@@ -8,7 +8,7 @@ export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'GET') {
     return new Response('Method Not Allowed', {
       status: 405,
-      headers: { Allow: 'GET', 'Cache-Control': 'no-store' }
+      headers: { Allow: 'GET', 'Cache-Control': 'no-store' },
     })
   }
 
@@ -22,8 +22,8 @@ export default async function handler(req: Request): Promise<Response> {
         headers: {
           'Content-Type': 'text/plain; charset=utf-8',
           'Cache-Control': 'no-store',
-          'Access-Control-Allow-Origin': '*'
-        }
+          'Access-Control-Allow-Origin': '*',
+        },
       })
     }
 
@@ -35,16 +35,16 @@ export default async function handler(req: Request): Promise<Response> {
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
         'Cache-Control': CACHE,
-        'Access-Control-Allow-Origin': '*'
-      }
+        'Access-Control-Allow-Origin': '*',
+      },
     })
   } catch {
     return new Response('Internal Server Error', {
       status: 500,
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'no-store'
-      }
+        'Cache-Control': 'no-store',
+      },
     })
   }
 }

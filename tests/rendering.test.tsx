@@ -10,14 +10,13 @@ describe('initial message rendering', () => {
     const html = renderToStaticMarkup(
       <LanguageProvider>
         <Widget now={new Time('UTC', '2026-11-02')} reasonSeed={0} />
-      </LanguageProvider>
+      </LanguageProvider>,
     )
     const message = html.match(/<h2[^>]*>(.*?)<\/h2>/)?.[1]
     expect(message).toBeTruthy()
     expect(message).toBe(renderToStaticMarkup(<>{en.reasons.to_deploy[0]}</>))
   })
 })
-
 
 describe('server-rendered deployment scenarios', () => {
   it.each([
@@ -37,9 +36,17 @@ describe('server-rendered deployment scenarios', () => {
     const time = new Time('UTC', date)
     time.customDate!.setHours(hour)
     const html = renderToStaticMarkup(
-      <LanguageProvider><Widget now={time} reasonSeed={0} /></LanguageProvider>
+      <LanguageProvider>
+        <Widget now={time} reasonSeed={0} />
+      </LanguageProvider>,
     )
     const message = en.reasons[category as keyof typeof en.reasons][0]
-    expect(html).toContain(renderToStaticMarkup(<h2 id="text" className="reason">{message}</h2>))
+    expect(html).toContain(
+      renderToStaticMarkup(
+        <h2 id="text" className="reason">
+          {message}
+        </h2>,
+      ),
+    )
   })
 })

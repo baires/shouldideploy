@@ -28,6 +28,7 @@ it('should return true if timezone is valid', () => {
   expect(Time.zoneExists('America/New_York')).toBe(true)
 })
 ```
+
 Run the tests using the command `npm test` to ensure that your new test case passes.
 
 ```

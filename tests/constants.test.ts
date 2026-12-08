@@ -5,7 +5,7 @@ import {
   shouldIDeployFontTheme,
   shouldIDeployFavIcon,
   getRandom,
-  dayHelper
+  dayHelper,
 } from '../helpers/constants'
 import Time from '../helpers/time'
 import { Theme } from '../helpers/themes'
@@ -104,7 +104,9 @@ describe('shouldIDeployColorTheme', () => {
 
   it('returns red for unsafe day in light theme', () => {
     jest.useFakeTimers().setSystemTime(new Date('2023-01-13T10:00:00Z'))
-    expect(shouldIDeployColorTheme(new Time('UTC'), Theme.Light)).toBe('#ff4136')
+    expect(shouldIDeployColorTheme(new Time('UTC'), Theme.Light)).toBe(
+      '#ff4136',
+    )
   })
 
   it('returns dark bg for safe day in dark theme', () => {
@@ -115,7 +117,7 @@ describe('shouldIDeployColorTheme', () => {
   it('returns gradient for unsafe day in dark theme', () => {
     jest.useFakeTimers().setSystemTime(new Date('2023-01-13T10:00:00Z'))
     expect(shouldIDeployColorTheme(new Time('UTC'), Theme.Dark)).toBe(
-      'linear-gradient(135deg, #4a0000 0%, #2b0000 100%)'
+      'linear-gradient(135deg, #4a0000 0%, #2b0000 100%)',
     )
   })
 })

@@ -31,7 +31,7 @@ export const shouldIDeploy = function (time: Time | null, date?: Date) {
 
 export const shouldIDeployColorTheme = function (
   time: Time | null,
-  theme?: string
+  theme?: string,
 ) {
   const isDark = theme === Theme.Dark
   const canDeploy = shouldIDeploy(time)
@@ -47,7 +47,7 @@ export const shouldIDeployColorTheme = function (
 
 export const shouldIDeployFontTheme = function (
   time: Time | null,
-  theme?: string
+  theme?: string,
 ) {
   const isDark = theme === Theme.Dark
   const canDeploy = shouldIDeploy(time)

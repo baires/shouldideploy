@@ -3,7 +3,7 @@ import { getRandom, dayHelper, shouldIDeploy } from '../../helpers/constants'
 
 // Edge runtime configuration
 export const config = {
-  runtime: 'edge'
+  runtime: 'edge',
 }
 
 type ApiResponse = {
@@ -22,8 +22,8 @@ const handler = async (req: Request): Promise<Response> => {
       headers: {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET,OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type'
-      }
+        'Access-Control-Allow-Headers': 'Content-Type',
+      },
     })
   }
 
@@ -38,17 +38,17 @@ const handler = async (req: Request): Promise<Response> => {
         error: {
           message: `Timezone \`${timezone}\` does not exist`,
           type: 'Bad Request',
-          code: 400
-        }
+          code: 400,
+        },
       } as ApiResponse),
       {
         status: 400,
         headers: {
           'Content-Type': 'application/json',
           'Cache-Control': 'no-store',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }
+          'Access-Control-Allow-Origin': '*',
+        },
+      },
     )
   }
 
@@ -64,7 +64,7 @@ const handler = async (req: Request): Promise<Response> => {
         ? new Date(customDate).toISOString()
         : time.now().toISOString(),
       shouldideploy: shouldIDeploy(time),
-      message: getRandom(dayHelper(time, lang))
+      message: getRandom(dayHelper(time, lang)),
     } as ApiResponse),
     {
       status: 200,
@@ -73,9 +73,9 @@ const handler = async (req: Request): Promise<Response> => {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET,OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type',
-        'Cache-Control': 'no-store'
-      }
-    }
+        'Cache-Control': 'no-store',
+      },
+    },
   )
 }
 

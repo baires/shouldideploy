@@ -4,13 +4,13 @@ import { translate } from '../helpers/i18n-server'
 jest.mock('../locales/en.json', () => ({
   fallback_key: 'Fallback Value',
   nested: {
-    fallback_key: 'Nested Fallback Value'
-  }
+    fallback_key: 'Nested Fallback Value',
+  },
 }))
 
 jest.mock('../locales/es.json', () => ({
   // es has 'nested' but not 'nested.fallback_key'
-  nested: {}
+  nested: {},
 }))
 
 jest.mock('../locales/es-AR.json', () => ({}))

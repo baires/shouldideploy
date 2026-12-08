@@ -1,7 +1,7 @@
 // We test the handler logic directly by constructing a Request and reading the Response
 async function callCli(
   tz?: string,
-  lang?: string
+  lang?: string,
 ): Promise<{ status: number; body: string; headers: Headers }> {
   const url = new URL('http://localhost/api/cli')
   if (tz) url.searchParams.set('tz', tz)

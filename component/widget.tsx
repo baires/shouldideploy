@@ -91,7 +91,7 @@ const Widget = (props: IWidget) => {
         updateReasons()
       }
     },
-    [updateReasons]
+    [updateReasons],
   )
 
   React.useEffect(() => {

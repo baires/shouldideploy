@@ -19,7 +19,7 @@ export default class Time {
   toObject() {
     return {
       timezone: this.timezone,
-      customDate: this.customDate
+      customDate: this.customDate,
     }
   }
 
@@ -34,7 +34,7 @@ export default class Time {
       return this.customDate
     }
     const timeZoneDate = new Date().toLocaleString('en-US', {
-      timeZone: this.timezone
+      timeZone: this.timezone,
     })
     return new Date(timeZoneDate)
   }
@@ -73,7 +73,7 @@ export default class Time {
       return this.customDate
     }
     const timeZoneDate = new Date().toLocaleString('en-US', {
-      timeZone: this.timezone
+      timeZone: this.timezone,
     })
     return new Date(timeZoneDate)
   }

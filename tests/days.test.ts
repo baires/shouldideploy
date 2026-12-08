@@ -162,7 +162,7 @@ describe('Time class', () => {
     const obj = time.toObject()
     expect(obj).toEqual({
       timezone: 'UTC',
-      customDate: expect.any(Date)
+      customDate: expect.any(Date),
     })
   })
 

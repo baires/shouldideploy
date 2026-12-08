@@ -3,7 +3,7 @@ import { shouldIDeploy } from '../../helpers/constants'
 
 // Edge runtime configuration for better performance
 export const config = {
-  runtime: 'edge'
+  runtime: 'edge',
 }
 
 /**
@@ -45,7 +45,7 @@ export default async function handler(req: Request) {
       // s-maxage=300 ensures CDN caches for 5 minutes
       // stale-while-revalidate=60 allows serving stale content for 1 minute while refreshing
       'Cache-Control':
-        'public, max-age=300, s-maxage=300, stale-while-revalidate=60'
-    }
+        'public, max-age=300, s-maxage=300, stale-while-revalidate=60',
+    },
   })
 }

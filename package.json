@@ -12,13 +12,12 @@
     "start": "next start",
     "test": "jest",
     "lint": "eslint pages component helpers tests --fix",
-    "format": "prettier-eslint --write $PWD/'**/*.js'"
+    "format": "prettier --write pages component helpers tests",
+    "prepare": "husky"
   },
   "dependencies": {
     "@vercel/og": "^1.0.3",
-    "critters": "^0.0.25",
     "next": "^16.5.0",
-    "prettier-eslint-cli": "^9.2.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -27,26 +26,26 @@
     "@types/jest": "^30.0.0",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
-    "babel-eslint": "^10.1.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "lint-staged": "^17.6.3",
+    "prettier": "^3.8.4",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "^8.74.0",
-    "typescript-native": "npm:typescript@7.0.2"
+    "typescript-eslint": "^8.74.0"
   },
   "overrides": {
     "cross-spawn": "7.1.2"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "npm run format && npm run lint"
-    }
+  "lint-staged": {
+    "{pages,component,helpers,tests}/**/*.{ts,tsx,js,jsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
   },
   "engines": {
     "node": "22.x"

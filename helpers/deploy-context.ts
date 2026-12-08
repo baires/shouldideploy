@@ -14,7 +14,7 @@ export type DeployContextError = {
 }
 
 export function resolveDeployContext(
-  searchParams: URLSearchParams
+  searchParams: URLSearchParams,
 ): DeployContext | DeployContextError {
   const timezone = searchParams.get('tz') || Time.DEFAULT_TIMEZONE
   const lang = searchParams.get('lang') || undefined
