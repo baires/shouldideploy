@@ -36,17 +36,11 @@ const Page: React.FC<IPage> = ({ tz, now: initialNow, reasonSeed }) => {
   const [theme, setTheme] = useState<ThemeType>(Theme.Light)
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as ThemeType | null
-    if (savedTheme) {
-      setTheme(savedTheme)
-      applyTheme(savedTheme)
-    } else {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-        .matches
-        ? Theme.Dark
-        : Theme.Light
-      setTheme(systemTheme)
-      applyTheme(systemTheme)
+    const appliedTheme = document.documentElement.getAttribute(
+      'data-theme',
+    ) as ThemeType | null
+    if (appliedTheme) {
+      setTheme(appliedTheme)
     }
   }, [])
 
